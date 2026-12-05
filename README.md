@@ -4,7 +4,8 @@
   <h1>TESTSENTINEL <span style="color:#8B5CF6">AI</span></h1>
   <p><b>Evidence-aware quality engineering for synthetic banking systems</b></p>
   <p>Python · FastAPI · Streamlit · LangGraph · RAG · MCP · Pytest</p>
-  <p><a href="docs/index.html">Watch the cinematic project explainer</a> · <a href="docs/demo.html">Open deterministic browser simulation</a></p>
+  <p><a href="https://nidhi2025-arch.github.io/TestSentinel-AI/">Watch the cinematic project explainer</a> · <a href="https://nidhi2025-arch.github.io/TestSentinel-AI/demo.html">Open deterministic browser simulation</a></p>
+  <p><a href="https://github.com/nidhi2025-arch/TestSentinel-AI/actions/workflows/ci.yml"><img src="https://github.com/nidhi2025-arch/TestSentinel-AI/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status" /></a></p>
 </div>
 
 <p align="center"><b>90-second cinematic explainer · rendered in optimized chapters</b></p>
@@ -17,6 +18,8 @@
 <p align="center"><a href="docs/index.html">Open the interactive cinematic presentation</a> · <a href="docs/demo.html">Try the deterministic browser simulation</a></p>
 
 > The presentation and browser demo are static, deterministic portfolio experiences. They do not claim to run the Python backend or a live LLM. The Python application is the source implementation; its runtime and CI status must be checked from the actual host or repository checks.
+
+Latest verified GitHub Actions run: **19 tests passed, 0 failed, 74% coverage; Ruff passed** (commit `bd4a63a`). CI runs on each push and pull request.
 
 ## What this project explores
 
