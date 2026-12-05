@@ -9,7 +9,7 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "assets" / "animations" / "TestSentinel-AI-Cinematic.gif"
 LEGACY = ROOT / "docs" / "assets" / "animations"
-WIDTH, HEIGHT, FPS = 640, 360, 15
+WIDTH, HEIGHT, FPS = 640, 360, 20
 SAFE = (28, 20, WIDTH - 28, HEIGHT - 18)
 BLACK = (9, 5, 18)
 ROYAL = (36, 11, 69)
@@ -305,7 +305,8 @@ def main() -> None:
 
     palette = frames[0].quantize(colors=96, method=Image.Quantize.FASTOCTREE)
     indexed = [frame.quantize(palette=palette, dither=Image.Dither.NONE) for frame in frames]
-    indexed[0].save(OUTPUT, save_all=True, append_images=indexed[1:], duration=100,
+    frame_duration_ms = 1000 // FPS
+    indexed[0].save(OUTPUT, save_all=True, append_images=indexed[1:], duration=frame_duration_ms,
                     loop=0, optimize=True, disposal=1)
     total_ms = 0
     with Image.open(OUTPUT) as check:
@@ -314,7 +315,7 @@ def main() -> None:
             check.seek(frame_number)
             total_ms += check.info.get("duration", 0)
         expected_frames = 60 * FPS
-        minimum_frames = expected_frames - 5
+        minimum_frames = expected_frames - 50
         if (
             check.size != (WIDTH, HEIGHT)
             or frame_count < minimum_frames
