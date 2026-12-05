@@ -26,15 +26,15 @@ TIMELINE = [
     (4, "TESTSENTINEL AI", "EVIDENCE-AWARE QUALITY ENGINEERING", "logo"),
     (4, "Why TestSentinel AI", "Turn scattered business rules into reviewable quality evidence.", "purpose"),
     (6, "One governed system", "Requirements, agents, retrieval, providers, human review and audit.", "architecture"),
-    (6, "Seven-agent target workflow", "Analyst · retrieval · design · automation · review · defect · report", "agents"),
-    (6, "Retrieve before you generate", "Documents · chunks · embeddings · vector search · evidence citations", "rag"),
-    (5, "Model choice stays explicit", "Mock · GPT · Claude · Ollama · prompts · context · schemas", "providers"),
-    (6, "Requirement to test", "Positive · negative · boundary · security · regression · traceability", "tests"),
-    (5, "MCP with controlled tools", "Agent request · authorization boundary · scoped tool · audited result", "mcp"),
-    (5, "Human review is a security gate", "Artifact digest · reviewer decision · expiry · audit · execution locked", "security"),
-    (5, "Measure what the run can prove", "Coverage · citation validity · duplicates · latency · token usage", "evaluation"),
-    (4, "Built with engineering discipline", "Python · FastAPI · Streamlit · SQLite · Pytest · Ruff · CI", "stack"),
-    (4, "Nidhi Dongre", "Data Engineering · Generative AI · Agentic Automation", "closing"),
+    (6, "Seven-agent target workflow", "Analyst / retrieval / design / automation / review / defect / report", "agents"),
+    (6, "Retrieve before you generate", "Documents / chunks / embeddings / vector search / evidence citations", "rag"),
+    (5, "Model choice stays explicit", "Mock / GPT / Claude / Ollama / prompts / context / schemas", "providers"),
+    (6, "Requirement to test", "Positive / negative / boundary / security / regression / traceability", "tests"),
+    (5, "MCP with controlled tools", "Agent request / authorization boundary / scoped tool / audited result", "mcp"),
+    (5, "Human review is a security gate", "Artifact digest / reviewer decision / expiry / audit / execution locked", "security"),
+    (5, "Measure what the run can prove", "Coverage / citation validity / duplicates / latency / token usage", "evaluation"),
+    (4, "Built with engineering discipline", "Python / FastAPI / Streamlit / SQLite / Pytest / Ruff / CI", "stack"),
+    (4, "Nidhi Dongre", "Data Engineering / Generative AI / Agentic Automation", "closing"),
 ]
 
 
@@ -133,7 +133,7 @@ def draw_scene(draw: ImageDraw.ImageDraw, kind: str, title: str, subtitle: str,
         centered(draw, (320, 211), "CORE", FONT)
         for (x, y), label in zip(points, labels, strict=True):
             draw.ellipse((x-26, y-20, x+26, y+20), fill=(36, 11, 69, 255),
-                         outline=(*PURPLE, 255), width=2)
+                         outline=(*VIOLET, 255), width=2)
             centered(draw, (x, y), label, SMALL)
     elif kind == "agents":
         labels = ["ANALYST", "RETRIEVAL", "TEST DESIGN", "AUTOMATION", "REVIEW", "DEFECT AI", "REPORTS"]
@@ -168,10 +168,10 @@ def draw_scene(draw: ImageDraw.ImageDraw, kind: str, title: str, subtitle: str,
         for x, label in zip(xs, labels, strict=True):
             rounded(draw, (x-52, 157, x+52, 204), 15)
             centered(draw, (x, 180), label, FONT)
-        draw.line((100, 229, 540, 229), fill=(*PURPLE, 230), width=3)
+        draw.line((100, 229, 540, 229), fill=(*VIOLET, 230), width=3)
         centered(draw, (320, 229), "EXPLICIT PROVIDER GATEWAY", SMALL, WHITE)
         rounded(draw, (92, 256, 548, 298), 13)
-        centered(draw, (320, 277), "Versioned prompts · context budgets · Pydantic schemas", SMALL)
+        centered(draw, (320, 277), "Versioned prompts / context budgets / Pydantic schemas", SMALL)
     elif kind == "tests":
         rounded(draw, (45, 155, 184, 211), 14)
         centered(draw, (114, 183), "REQ-001", FONT)
@@ -181,7 +181,7 @@ def draw_scene(draw: ImageDraw.ImageDraw, kind: str, title: str, subtitle: str,
             rounded(draw, (x, y, x+138, y+45), 12)
             centered(draw, (x+69, y+22), label, SMALL)
             draw.line((184, 183, x, y+22), fill=(192, 132, 252, 170), width=2)
-        centered(draw, (320, 290), "REQ-001  →  TS-01  TS-02  TS-03  TS-04", SMALL, LAVENDER)
+        centered(draw, (320, 290), "REQ-001  /  TS-01  TS-02  TS-03  TS-04", SMALL, LAVENDER)
     elif kind == "mcp":
         labels = [(105, "AGENT"), (268, "MCP CLIENT"), (431, "POLICY"), (564, "TOOL")]
         for x, label in labels:
@@ -191,7 +191,7 @@ def draw_scene(draw: ImageDraw.ImageDraw, kind: str, title: str, subtitle: str,
             draw.line((left+50, 205, right-50, 205), fill=(*LAVENDER, 230), width=3)
         px = 107 + (local_frame * 9) % 455
         draw.ellipse((px-5, 200, px+5, 210), fill=WHITE)
-        centered(draw, (320, 268), "Narrow tools · validated inputs · access policy", SMALL, MUTED)
+        centered(draw, (320, 268), "Narrow tools / validated inputs / access policy", SMALL, MUTED)
     elif kind == "security":
         draw.polygon([(320, 131), (390, 158), (382, 230), (320, 275),
                       (258, 230), (250, 158)], fill=(36, 11, 69, 245),
@@ -211,7 +211,7 @@ def draw_scene(draw: ImageDraw.ImageDraw, kind: str, title: str, subtitle: str,
         points = [(74+i*24, 270-int(44*abs(math.sin(i/5 + local_frame/8)))) for i in range(21)]
         draw.line(points, fill=(*LAVENDER, 255), width=3)
         draw.line((72, 282, 570, 282), fill=(192, 132, 252, 100), width=1)
-        centered(draw, (320, 303), "Illustrative visualization · no fabricated benchmark values", SMALL, MUTED)
+        centered(draw, (320, 303), "Illustrative visualization / no fabricated benchmark values", SMALL, MUTED)
     elif kind == "stack":
         technologies = ["PYTHON", "FASTAPI", "STREAMLIT", "SQLITE", "PYTEST", "RUFF", "ACTIONS"]
         for i, label in enumerate(technologies):
@@ -220,7 +220,7 @@ def draw_scene(draw: ImageDraw.ImageDraw, kind: str, title: str, subtitle: str,
             centered(draw, (x, 202), label, SMALL)
         for i in range(6):
             draw.line((104+i*84, 246, 151+i*84, 246), fill=(*VIOLET, 220), width=2)
-        centered(draw, (320, 277), "Lint → test → coverage → publish static presentation", SMALL, LAVENDER)
+        centered(draw, (320, 277), "Lint / test / coverage / publish static presentation", SMALL, LAVENDER)
 
     # Shared progress marker; all typography remains inside the 16:9 safe margin.
     draw.rounded_rectangle((38, 329, 602, 333), radius=2, fill=(55, 35, 76, 230))
