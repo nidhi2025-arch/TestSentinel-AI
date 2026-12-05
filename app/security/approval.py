@@ -41,7 +41,7 @@ def verify_approval(content: str, approval: dict, secret: str) -> bool:
             return False
         expected = hmac.new(
             secret.encode(),
-            f"{approval['artifact_hash']}:{approval['operation']}:{approval['expires_at']}:{approval['nonce']}".encode(),
+            f"{approval['artifact_hash']}:{approval['operation']}:{expiry.isoformat()}:{approval['nonce']}".encode(),
             hashlib.sha256,
         ).hexdigest()
         return hmac.compare_digest(expected, approval["signature"])
