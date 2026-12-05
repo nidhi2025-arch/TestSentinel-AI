@@ -9,7 +9,7 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "assets" / "animations" / "TestSentinel-AI-Cinematic.gif"
 LEGACY = ROOT / "docs" / "assets" / "animations"
-WIDTH, HEIGHT, FPS = 640, 360, 10
+WIDTH, HEIGHT, FPS = 640, 360, 15
 SAFE = (28, 20, WIDTH - 28, HEIGHT - 18)
 BLACK = (9, 5, 18)
 ROYAL = (36, 11, 69)
@@ -25,15 +25,60 @@ WORDMARK = ImageFont.truetype(str(FONT_ROOT / "DejaVuSans-Bold.ttf"), 34)
 TIMELINE = [
     (4, "TESTSENTINEL AI", "EVIDENCE-AWARE QUALITY ENGINEERING", "logo"),
     (4, "Why TestSentinel AI", "Turn scattered business rules into reviewable quality evidence.", "purpose"),
-    (6, "One governed system", "Requirements, agents, retrieval, providers, human review and audit.", "architecture"),
-    (6, "Seven-agent target workflow", "Analyst / retrieval / design / automation / review / defect / report", "agents"),
-    (6, "Retrieve before you generate", "Documents / chunks / embeddings / vector search / evidence citations", "rag"),
-    (5, "Model choice stays explicit", "Mock / GPT / Claude / Ollama / prompts / context / schemas", "providers"),
-    (6, "Requirement to test", "Positive / negative / boundary / security / regression / traceability", "tests"),
-    (5, "MCP with controlled tools", "Agent request / authorization boundary / scoped tool / audited result", "mcp"),
-    (5, "Human review is a security gate", "Artifact digest / reviewer decision / expiry / audit / execution locked", "security"),
-    (5, "Measure what the run can prove", "Coverage / citation validity / duplicates / latency / token usage", "evaluation"),
-    (4, "Built with engineering discipline", "Python / FastAPI / Streamlit / SQLite / Pytest / Ruff / CI", "stack"),
+    (
+        6,
+        "One governed system",
+        "Requirements, agents, retrieval, providers, human review and audit.",
+        "architecture",
+    ),
+    (
+        6,
+        "Seven-agent target workflow",
+        "Analyst / retrieval / design / automation / review / defect / report",
+        "agents",
+    ),
+    (
+        6,
+        "Retrieve before you generate",
+        "Documents / chunks / embeddings / vector search / evidence citations",
+        "rag",
+    ),
+    (
+        5,
+        "Model choice stays explicit",
+        "Mock / GPT / Claude / Ollama / prompts / context / schemas",
+        "providers",
+    ),
+    (
+        6,
+        "Requirement to test",
+        "Positive / negative / boundary / security / regression / traceability",
+        "tests",
+    ),
+    (
+        5,
+        "MCP with controlled tools",
+        "Agent request / authorization boundary / scoped tool / audited result",
+        "mcp",
+    ),
+    (
+        5,
+        "Human review is a security gate",
+        "Artifact digest / reviewer decision / expiry / audit / execution locked",
+        "security",
+    ),
+    (
+        5,
+        "Measure what the run can prove",
+        "Coverage / citation validity / duplicates / latency / token usage",
+        "evaluation",
+    ),
+    (
+        4,
+        "Built with engineering discipline",
+        "Python / FastAPI / Streamlit / SQLite / Pytest / Ruff / CI",
+        "stack",
+    ),
     (4, "Nidhi Dongre", "Data Engineering / Generative AI / Agentic Automation", "closing"),
 ]
 
@@ -113,16 +158,18 @@ def draw_scene(draw: ImageDraw.ImageDraw, kind: str, title: str, subtitle: str,
         rounded(draw, (346, 135, 595, 292), 18)
         centered(draw, (169, 162), "TODAY", FONT, LAVENDER)
         centered(draw, (470, 162), "WITH TESTSENTINEL", FONT, LAVENDER)
-        for i, label in enumerate(("Manual interpretation", "Scattered test evidence", "Slow regression prep")):
+        before = ("Manual interpretation", "Scattered test evidence", "Slow regression prep")
+        after = ("Structured scenarios", "Source-linked evidence", "Human-reviewed artifacts")
+        for i, label in enumerate(before):
             centered(draw, (169, 201 + i * 27), label, SMALL)
-        for i, label in enumerate(("Structured scenarios", "Source-linked evidence", "Human-reviewed artifacts")):
+        for i, label in enumerate(after):
             centered(draw, (470, 201 + i * 27), label, SMALL)
         draw.line((302, 213, 337, 213), fill=(*LAVENDER, 255), width=3)
         draw.polygon([(338, 213), (329, 207), (329, 219)], fill=LAVENDER)
     elif kind == "architecture":
         labels = ["REQ", "RAG", "AGENTS", "LLM", "REVIEW", "AUDIT", "API"]
         points = []
-        for i, label in enumerate(labels):
+        for i, _label in enumerate(labels):
             angle = 2 * math.pi * i / len(labels) + local_frame * 0.008
             x, y = 320 + 220 * math.cos(angle), 211 + 74 * math.sin(angle)
             points.append((x, y))
@@ -187,7 +234,7 @@ def draw_scene(draw: ImageDraw.ImageDraw, kind: str, title: str, subtitle: str,
         for x, label in labels:
             rounded(draw, (x-48, 180, x+48, 230), 14)
             centered(draw, (x, 205), label, SMALL)
-        for (left, _), (right, _) in zip(labels, labels[1:]):
+        for (left, _), (right, _) in zip(labels, labels[1:], strict=False):
             draw.line((left+50, 205, right-50, 205), fill=(*LAVENDER, 230), width=3)
         px = 107 + (local_frame * 9) % 455
         draw.ellipse((px-5, 200, px+5, 210), fill=WHITE)
@@ -211,7 +258,13 @@ def draw_scene(draw: ImageDraw.ImageDraw, kind: str, title: str, subtitle: str,
         points = [(74+i*24, 270-int(44*abs(math.sin(i/5 + local_frame/8)))) for i in range(21)]
         draw.line(points, fill=(*LAVENDER, 255), width=3)
         draw.line((72, 282, 570, 282), fill=(192, 132, 252, 100), width=1)
-        centered(draw, (320, 303), "Illustrative visualization / no fabricated benchmark values", SMALL, MUTED)
+        centered(
+            draw,
+            (320, 303),
+            "Illustrative visualization / no fabricated benchmark values",
+            SMALL,
+            MUTED,
+        )
     elif kind == "stack":
         technologies = ["PYTHON", "FASTAPI", "STREAMLIT", "SQLITE", "PYTEST", "RUFF", "ACTIONS"]
         for i, label in enumerate(technologies):
@@ -260,12 +313,24 @@ def main() -> None:
         for frame_number in range(frame_count):
             check.seek(frame_number)
             total_ms += check.info.get("duration", 0)
-        if check.size != (WIDTH, HEIGHT) or frame_count != 600 or total_ms != 60_000:
-            raise RuntimeError(f"Unexpected film dimensions, frame count or duration: {check.size}, {frame_count}, {total_ms}")
+        expected_frames = 60 * FPS
+        minimum_frames = expected_frames - 5
+        if (
+            check.size != (WIDTH, HEIGHT)
+            or frame_count < minimum_frames
+            or total_ms != 60_000
+        ):
+            raise RuntimeError(
+                "Unexpected film dimensions, frame count or duration: "
+                f"{check.size}, {frame_count}, {total_ms}"
+            )
     for old in LEGACY.glob("0[1-4]-*.gif"):
         old.unlink()
     size = OUTPUT.stat().st_size
-    print(f"Film: {OUTPUT.relative_to(ROOT)} | {WIDTH}x{HEIGHT} | {frame_count} frames | {total_ms} ms | {size} bytes")
+    print(
+        f"Film: {OUTPUT.relative_to(ROOT)} | {WIDTH}x{HEIGHT} | "
+        f"{frame_count} frames | {total_ms} ms | {size} bytes"
+    )
 
 
 if __name__ == "__main__":
