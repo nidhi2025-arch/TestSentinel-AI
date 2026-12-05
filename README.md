@@ -7,6 +7,15 @@
   <p><a href="docs/index.html">Watch the cinematic project explainer</a> · <a href="docs/demo.html">Open deterministic browser simulation</a></p>
 </div>
 
+<p align="center"><b>90-second cinematic explainer · rendered in optimized chapters</b></p>
+
+<img src="docs/assets/animations/01-architecture-agents.gif" width="100%" alt="Animated chapter: luxury brand reveal, architecture and seven-agent orchestration" />
+<img src="docs/assets/animations/02-rag-providers.gif" width="100%" alt="Animated chapter: document ingestion, retrieval evidence, model providers and structured context" />
+<img src="docs/assets/animations/03-test-traceability.gif" width="100%" alt="Animated chapter: requirements transformed into test cases with traceability" />
+<img src="docs/assets/animations/04-mcp-security-evaluation.gif" width="100%" alt="Animated chapter: MCP tools, human approval, execution safeguards and evaluation" />
+
+<p align="center"><a href="docs/index.html">Open the interactive cinematic presentation</a> · <a href="docs/demo.html">Try the deterministic browser simulation</a></p>
+
 > The presentation and browser demo are static, deterministic portfolio experiences. They do not claim to run the Python backend or a live LLM. The Python application is the source implementation; its runtime and CI status must be checked from the actual host or repository checks.
 
 ## What this project explores
