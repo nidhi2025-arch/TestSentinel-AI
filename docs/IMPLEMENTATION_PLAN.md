@@ -8,15 +8,23 @@ FastAPI provides the API; Streamlit provides the dashboard; SQLAlchemy and SQLit
 
 ```mermaid
 flowchart LR
-  UI[Streamlit] --> API[FastAPI]
-  API --> G[LangGraph workflow]
-  G --> A[Requirement, retrieval, design, automation, review, defect, report agents]
-  G --> M[Mock / GPT / Claude / Ollama gateway]
-  G --> R[RAG and FAISS]
-  G --> C[MCP allow-listed tools]
-  A --> H[Human approval bound to artifact hash]
-  H --> X[Isolated test runner]
-  API --> D[(SQLite audit and metadata)]
+  UI[Streamlit dashboard] --> API[FastAPI service]
+  API --> G[LangGraph orchestration]
+  G --> Analyst[Requirement analyst]
+  G --> Knowledge[Knowledge retrieval]
+  G --> Designer[Test designer]
+  G --> Automation[Test automation]
+  G --> Reviewer[Quality reviewer]
+  G --> Defects[Defect intelligence]
+  G --> Reports[Report generation]
+  G --> Models[Mock or optional GPT Claude Ollama]
+  Knowledge --> RAG[Retrieval augmented generation]
+  RAG --> Index[FAISS vector index]
+  RAG --> DB[(SQLite metadata)]
+  G --> MCP[Allow-listed MCP tools]
+  Reviewer --> Approval[Human approval]
+  Approval --> Safety[Execution disabled pending isolation]
+  API --> DB
 ```
 
 ## Functional scope

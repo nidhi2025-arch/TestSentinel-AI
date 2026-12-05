@@ -4,11 +4,11 @@ Phase 1 has a small API, dashboard, configuration, persistence, and observabilit
 
 ```mermaid
 flowchart TB
-  Browser --> Streamlit
-  Streamlit --> FastAPI
-  FastAPI --> Settings[Pydantic Settings]
-  FastAPI --> DB[SQLAlchemy / SQLite]
-  FastAPI --> Logs[Structured JSON logging]
+  Browser[Browser] --> UI[Streamlit dashboard]
+  UI --> API[FastAPI service]
+  API --> Settings[Pydantic settings]
+  API --> DB[SQLAlchemy and SQLite]
+  API --> Logs[Structured JSON logging]
 ```
 
 SQLite is selected for the local, free demonstration. External tracing and generated test execution default off. The dashboard reports live backend status and clearly labels future modules as not implemented.

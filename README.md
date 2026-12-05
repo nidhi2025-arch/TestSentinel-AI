@@ -42,14 +42,14 @@ The diagrams are conceptual architecture illustrations. Current limits are recor
 
 ```mermaid
 flowchart LR
-  User --> UI[Streamlit]
-  UI --> API[FastAPI]
-  API --> Graph[Bounded workflow graph]
-  Graph --> Retrieval[Evidence retrieval]
-  Retrieval --> SQLite[(SQLite metadata and runs)]
-  Graph --> Provider[Mock / optional GPT / Claude / Ollama]
-  Graph --> Review[Human review and audit]
-  Review --> Policy[Execution blocked pending isolation]
+  User[Quality engineer] --> UI[Streamlit dashboard]
+  UI --> API[FastAPI service]
+  API --> Workflow[Bounded workflow]
+  Workflow --> Retrieval[Evidence retrieval]
+  Retrieval --> Store[(SQLite metadata and runs)]
+  Workflow --> Models[Mock or optional model provider]
+  Workflow --> Review[Human review and audit]
+  Review --> Safety[Execution disabled until isolation is verified]
 ```
 
 ### Workflow and evidence
@@ -68,7 +68,8 @@ sequenceDiagram
   G-->>A: Scenarios, traceability, review signals
   A-->>Q: Persisted run and downloadable specification
   Q->>R: Review artifact hash
-  R-->>A: Approve or reject; execution remains disabled
+  R-->>A: Record approve or reject decision
+  Note over A,R: Generated-code execution remains disabled
 ```
 
 ## Engineering showcase
