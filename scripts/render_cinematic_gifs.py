@@ -137,7 +137,25 @@ def header(draw: ImageDraw.ImageDraw, title: str, subtitle: str, frame: int) -> 
 
 def draw_scene(draw: ImageDraw.ImageDraw, kind: str, title: str, subtitle: str,
                frame: int, local_frame: int, elapsed: int, total: int) -> None:
-    if kind in {"logo", "closing"}:
+    if kind == "closing":
+        phase = 2 * math.pi * frame / (60 * FPS)
+        center_x, center_y = 320, 150
+        for index in range(5):
+            radius = 42 + index * 15 + int(2 * math.sin(phase + index))
+            draw.ellipse(
+                (center_x - radius, center_y - radius, center_x + radius, center_y + radius),
+                outline=(*VIOLET, 70 + index * 22),
+                width=1,
+            )
+        centered(draw, (320, 100), "ENGINEERED WITH INTENT", SMALL, LAVENDER)
+        centered(draw, (320, 153), "NIDHI DONGRE", WORDMARK)
+        draw.line((160, 203, 480, 203), fill=(*LAVENDER, 190), width=2)
+        centered(draw, (320, 231), "DATA ENGINEERING  /  GENERATIVE AI  /  AUTOMATION", SMALL)
+        centered(draw, (320, 264), "github.com/nidhi2025-arch", FONT, LAVENDER)
+        centered(draw, (320, 310), "TESTSENTINEL AI  -  QUALITY ENGINEERING", SMALL, MUTED)
+        return
+
+    if kind == "logo":
         phase = 2 * math.pi * frame / (60 * FPS)
         pulse = 5 + int(4 * math.sin(phase))
         for radius, alpha in ((100 + pulse, 18), (74 + pulse, 27), (48 + pulse, 42)):
