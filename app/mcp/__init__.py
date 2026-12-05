@@ -1,0 +1,1 @@
+"""Controlled MCP integration boundaries."""
