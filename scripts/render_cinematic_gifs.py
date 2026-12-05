@@ -315,7 +315,7 @@ def main() -> None:
             check.seek(frame_number)
             total_ms += check.info.get("duration", 0)
         expected_frames = 60 * FPS
-        minimum_frames = expected_frames - 50
+        minimum_frames = expected_frames * 9 // 10
         if (
             check.size != (WIDTH, HEIGHT)
             or frame_count < minimum_frames
