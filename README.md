@@ -8,18 +8,14 @@
   <p><a href="https://github.com/nidhi2025-arch/TestSentinel-AI/actions/workflows/ci.yml"><img src="https://github.com/nidhi2025-arch/TestSentinel-AI/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status" /></a></p>
 </div>
 
-<p align="center"><b>90-second cinematic explainer · rendered in optimized chapters</b></p>
-
-<img src="docs/assets/animations/01-architecture-agents.gif" width="100%" alt="Animated chapter: luxury brand reveal, architecture and seven-agent orchestration" />
-<img src="docs/assets/animations/02-rag-providers.gif" width="100%" alt="Animated chapter: document ingestion, retrieval evidence, model providers and structured context" />
-<img src="docs/assets/animations/03-test-traceability.gif" width="100%" alt="Animated chapter: requirements transformed into test cases with traceability" />
-<img src="docs/assets/animations/04-mcp-security-evaluation.gif" width="100%" alt="Animated chapter: MCP tools, human approval, execution safeguards and evaluation" />
+<p align="center"><b>60-second continuous cinematic project film</b></p>
+<p align="center"><img src="assets/animations/TestSentinel-AI-Cinematic.gif" width="100%" alt="One continuous 60-second cinematic film explaining TestSentinel AI architecture, agents, retrieval, providers, test engineering, MCP, security, evaluation and developer branding" /></p>
 
 <p align="center"><a href="docs/index.html">Open the interactive cinematic presentation</a> · <a href="docs/demo.html">Try the deterministic browser simulation</a></p>
 
 > The presentation and browser demo are static, deterministic portfolio experiences. They do not claim to run the Python backend or a live LLM. The Python application is the source implementation; its runtime and CI status must be checked from the actual host or repository checks.
 
-Latest verified GitHub Actions run: **19 tests passed, 0 failed, 74% coverage; Ruff passed** (commit `bd4a63a`). CI runs on each push and pull request.
+Latest verified GitHub Actions run: **24 tests passed, 0 failed, 74% coverage; Ruff passed** (commit `6f50a52`). CI runs on each push and pull request.
 
 ## What this project explores
 
