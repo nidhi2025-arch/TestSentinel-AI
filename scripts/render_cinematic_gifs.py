@@ -321,6 +321,12 @@ def main() -> None:
         previous_frame = scene_frames[-1]
         elapsed += seconds * FPS
 
+    opening_frame = frames[0]
+    for blend_index in range(5):
+        frame_index = len(frames) - 5 + blend_index
+        blend = (blend_index + 1) / 5
+        frames[frame_index] = Image.blend(frames[frame_index], opening_frame, blend)
+
     palette = frames[0].quantize(colors=96, method=Image.Quantize.FASTOCTREE)
     indexed = [frame.quantize(palette=palette, dither=Image.Dither.NONE) for frame in frames]
     frame_duration_ms = 1000 // FPS
