@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="TestSentinel AI">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#C084FC"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect x="8" y="8" width="144" height="144" rx="42" fill="#090512" stroke="#8B5CF6" stroke-opacity=".55"/>
+<path d="M80 25 125 43v34c0 29-18 49-45 60C53 126 35 106 35 77V43z" fill="#240B45" stroke="url(#g)" stroke-width="4" filter="url(#glow)"/>
+<path d="M54 80h17l9-20 12 40 9-20h10" fill="none" stroke="#F5F0FF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="80" cy="80" r="5" fill="#C084FC"/></svg>
